@@ -1,0 +1,22 @@
+{
+  "name": "giantwpsolutions/smart-order-bump",
+  "description": "Boost your sales with Smart Order Bump for WooCommerce. Easily add irresistible offers at checkout to increase average order value and enhance customer experience.",
+  "type": "wordpress-plugin",
+  "license": "GPLv2 or later",
+  "authors": [
+    {
+      "name": "Giant WP Solutions",
+      "email": "info@giantwpsolutions.com"
+    }
+  ],
+  "minimum-stability": "dev",
+  "require": {},
+  "autoload": {
+    "psr-4": {
+      "SmartOrderBump\\": "app/"
+    },
+    "files": [
+      "app/functions.php"
+    ]
+  }
+}
