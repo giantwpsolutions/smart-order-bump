@@ -1,81 +1,104 @@
 <script setup>
-import { ref } from 'vue';
-import { ElTable, ElTableColumn, ElTag, ElSwitch, ElButton, ElEmpty, ElPopconfirm, ElMessage } from 'element-plus';
+import { ref, onMounted } from 'vue';
+import { ElTable, ElTableColumn, ElTag, ElSwitch, ElButton, ElEmpty, ElPopconfirm } from 'element-plus';
 import { Edit, Delete } from '@element-plus/icons-vue';
 import BumpModal from '../components/BumpModal.vue';
+import bumpService from '../services/bumpService';
+import message from '../utils/message';
 
-// Sample data - will be replaced with API data later
-const bumps = ref([
-  {
-    id: 1,
-    name: 'Summer Sale Bump',
-    product: 'Wireless Earbuds',
-    discount: '20%',
-    position: 'Checkout',
-    status: true,
-    views: 1250,
-    conversions: 89
-  },
-  {
-    id: 2,
-    name: 'Free Shipping Offer',
-    product: 'Phone Case Bundle',
-    discount: '$5.00',
-    position: 'Cart',
-    status: true,
-    views: 890,
-    conversions: 56
-  },
-  {
-    id: 3,
-    name: 'Extended Warranty',
-    product: '2-Year Protection Plan',
-    discount: '15%',
-    position: 'Checkout',
-    status: false,
-    views: 450,
-    conversions: 23
-  }
-]);
-
+const bumps = ref([]);
+const loading = ref(false);
 const selectedBumps = ref([]);
 const showModal = ref(false);
 const editingBump = ref(null);
+
+// Position label map
+const positionLabels = {
+  checkout_before_payment: 'Before Payment',
+  checkout_after_payment: 'After Payment',
+  checkout_before_review: 'Before Review',
+  checkout_after_review: 'After Review',
+  cart_before_totals: 'Cart - Before Totals',
+  cart_after_totals: 'Cart - After Totals',
+};
+
+/**
+ * Load all bumps from API.
+ */
+const loadBumps = async () => {
+  loading.value = true;
+  try {
+    const res = await bumpService.getAll();
+    if (res.success) {
+      bumps.value = res.data;
+    }
+  } catch (err) {
+    message.error('Failed to load bumps');
+  } finally {
+    loading.value = false;
+  }
+};
 
 const handleSelectionChange = (selection) => {
   selectedBumps.value = selection;
 };
 
-const handleStatusChange = (row) => {
-  const statusText = row.status ? 'enabled' : 'disabled';
-  ElMessage.success(`"${row.name}" has been ${statusText}`);
-};
-
-const handleEdit = (row) => {
-  editingBump.value = row;
-  showModal.value = true;
-};
-
-const handleDelete = (row) => {
-  const index = bumps.value.findIndex(b => b.id === row.id);
-  if (index > -1) {
-    bumps.value.splice(index, 1);
-    ElMessage.success(`"${row.name}" has been deleted`);
+const handleStatusChange = async (row) => {
+  try {
+    const res = await bumpService.toggleStatus(row.id);
+    if (res.success) {
+      const statusText = res.data.status === 'active' ? 'enabled' : 'disabled';
+      message.success(`"${row.name}" has been ${statusText}`);
+      row.status = res.data.status;
+    }
+  } catch (err) {
+    row.status = row.status === 'active' ? 'inactive' : 'active';
+    message.error('Failed to update status');
   }
 };
 
-const handleBulkDelete = () => {
-  if (selectedBumps.value.length === 0) return;
-
-  const ids = selectedBumps.value.map(b => b.id);
-  bumps.value = bumps.value.filter(b => !ids.includes(b.id));
-  ElMessage.success(`${ids.length} bump(s) deleted`);
-  selectedBumps.value = [];
+const handleEdit = (row) => {
+  editingBump.value = { ...row };
+  showModal.value = true;
 };
 
-const getConversionRate = (views, conversions) => {
-  if (views === 0) return '0%';
-  return ((conversions / views) * 100).toFixed(1) + '%';
+const handleDelete = async (row) => {
+  try {
+    const res = await bumpService.delete(row.id);
+    if (res.success) {
+      bumps.value = bumps.value.filter(b => b.id !== row.id);
+      message.success(`"${row.name}" has been deleted`);
+    }
+  } catch (err) {
+    message.error('Failed to delete bump');
+  }
+};
+
+const handleBulkDelete = async () => {
+  if (selectedBumps.value.length === 0) return;
+
+  const deletePromises = selectedBumps.value.map(b => bumpService.delete(b.id));
+  try {
+    await Promise.all(deletePromises);
+    const ids = selectedBumps.value.map(b => b.id);
+    bumps.value = bumps.value.filter(b => !ids.includes(b.id));
+    message.success(`${ids.length} bump(s) deleted`);
+    selectedBumps.value = [];
+  } catch (err) {
+    message.error('Failed to delete some bumps');
+    loadBumps();
+  }
+};
+
+const getPositionLabel = (position) => {
+  return positionLabels[position] || position;
+};
+
+const getDiscountLabel = (row) => {
+  if (row.discountType === 'percentage') {
+    return `${row.discountValue}%`;
+  }
+  return `$${row.discountValue}`;
 };
 
 const openCreateModal = () => {
@@ -83,10 +106,27 @@ const openCreateModal = () => {
   showModal.value = true;
 };
 
-const handleSave = (data) => {
-  console.log('Saved bump data:', data);
-  // TODO: Save to API
+const handleSave = async (data) => {
+  try {
+    let res;
+    if (data.id && bumps.value.find(b => b.id === data.id)) {
+      res = await bumpService.update(data.id, data);
+    } else {
+      res = await bumpService.create(data);
+    }
+
+    if (res.success) {
+      message.success(res.message);
+      loadBumps();
+    }
+  } catch (err) {
+    message.error('Failed to save bump');
+  }
 };
+
+onMounted(() => {
+  loadBumps();
+});
 </script>
 
 <template>
@@ -116,9 +156,10 @@ const handleSave = (data) => {
       :data="bumps"
       style="width: 100%"
       v-if="bumps.length > 0"
+      v-loading="loading"
       @selection-change="handleSelectionChange"
       :header-cell-style="{ background: '#f9fafb', color: '#374151', fontWeight: '600' }"
-      :row-class-name="({ row }) => row.status ? '' : 'inactive-row'"
+      :row-class-name="({ row }) => row.status !== 'active' ? 'inactive-row' : ''"
     >
       <ElTableColumn type="selection" width="50" />
 
@@ -126,43 +167,29 @@ const handleSave = (data) => {
         <template #default="{ row }">
           <div class="tw-py-1">
             <div class="tw-font-medium tw-text-gray-900">{{ row.name }}</div>
-            <div class="tw-text-xs tw-text-gray-500 tw-mt-0.5">{{ row.product }}</div>
+            <div class="tw-text-xs tw-text-gray-500 tw-mt-0.5">{{ row.template }} template</div>
           </div>
         </template>
       </ElTableColumn>
 
-      <ElTableColumn prop="discount" label="Discount" width="120" align="center">
+      <ElTableColumn prop="discountValue" label="Discount" width="120" align="center">
         <template #default="{ row }">
-          <ElTag type="success" effect="light" round>{{ row.discount }}</ElTag>
+          <ElTag type="success" effect="light" round>{{ getDiscountLabel(row) }}</ElTag>
         </template>
       </ElTableColumn>
 
-      <ElTableColumn prop="position" label="Position" width="120" align="center">
+      <ElTableColumn prop="position" label="Position" width="160" align="center">
         <template #default="{ row }">
-          <ElTag effect="plain" round>{{ row.position }}</ElTag>
+          <ElTag effect="plain" round>{{ getPositionLabel(row.position) }}</ElTag>
         </template>
       </ElTableColumn>
 
-      <ElTableColumn label="Performance" width="180" align="center">
+      <ElTableColumn prop="status" label="Status" width="120" align="center">
         <template #default="{ row }">
-          <div class="tw-flex tw-items-center tw-justify-center tw-gap-2">
-            <div class="tw-text-center">
-              <div class="tw-text-sm tw-font-medium tw-text-gray-900">{{ row.views.toLocaleString() }}</div>
-              <div class="tw-text-xs tw-text-gray-500">views</div>
-            </div>
-            <div class="tw-text-gray-300">|</div>
-            <div class="tw-text-center">
-              <div class="tw-text-sm tw-font-medium tw-text-green-600">{{ getConversionRate(row.views, row.conversions) }}</div>
-              <div class="tw-text-xs tw-text-gray-500">rate</div>
-            </div>
-          </div>
-        </template>
-      </ElTableColumn>
-
-      <ElTableColumn prop="status" label="Status" width="100" align="center">
-        <template #default="{ row }">
+          <ElTag v-if="row.status === 'draft'" type="warning" effect="light" round>Draft</ElTag>
           <ElSwitch
-            v-model="row.status"
+            v-else
+            :model-value="row.status === 'active'"
             @change="handleStatusChange(row)"
             style="--el-switch-on-color: #10b981"
           />
@@ -200,7 +227,7 @@ const handleSave = (data) => {
     </ElTable>
 
     <!-- Empty State -->
-    <div v-else class="tw-py-20 tw-text-center">
+    <div v-else-if="!loading" class="tw-py-20 tw-text-center">
       <ElEmpty description="No order bumps yet">
         <template #image>
           <svg class="tw-w-24 tw-h-24 tw-mx-auto tw-text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -74,9 +74,10 @@ class Assets {
             'sobp-vue-app',
             'sobpPluginData',
             [
-                'pluginUrl' => esc_url( plugin_dir_url( __DIR__ ) ),
-                'restUrl'   => esc_url_raw( rest_url( trailingslashit( 'sobp/v2' ) ) ),
-                'nonce'     => wp_create_nonce( 'wp_rest' ),
+                'pluginUrl'     => esc_url( plugin_dir_url( __DIR__ ) ),
+                'restUrl'       => esc_url_raw( rest_url( trailingslashit( 'sobp/v2' ) ) ),
+                'nonce'         => wp_create_nonce( 'wp_rest' ),
+                'wcPlaceholder' => function_exists( 'wc_placeholder_img_src' ) ? esc_url( wc_placeholder_img_src() ) : '',
             ]
         );
     }

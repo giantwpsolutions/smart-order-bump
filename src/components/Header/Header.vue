@@ -1,6 +1,9 @@
 <script setup>
 import Navigation from './Navigation.vue';
-import { ElButton } from 'element-plus';
+
+const emit = defineEmits(['add-bump']);
+
+const pluginUrl = window.sobpPluginData?.pluginUrl || '';
 </script>
 
 <template>
@@ -8,26 +11,30 @@ import { ElButton } from 'element-plus';
     <!-- Top Bar -->
     <div class="tw-px-6 tw-py-4 tw-flex tw-items-center tw-justify-between">
       <div class="tw-flex tw-items-center tw-gap-3">
-        <div class="tw-w-10 tw-h-10 tw-bg-gradient-to-br tw-from-blue-500 tw-to-indigo-600 tw-rounded-lg tw-flex tw-items-center tw-justify-center">
-          <svg class="tw-w-6 tw-h-6 tw-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="tw-text-xl tw-font-bold tw-text-gray-900">Smart Order Bump</h1>
-          <p class="tw-text-xs tw-text-gray-500">Boost your revenue with smart upsells</p>
-        </div>
+        <img :src="pluginUrl + 'assets/logo.png'" alt="Smart Order Bump" class="tw-h-10 tw-w-auto" />
       </div>
       <div class="tw-flex tw-items-center tw-gap-3">
-        <ElButton type="primary" class="tw-flex tw-items-center tw-gap-1">
+        <button
+          @click="emit('add-bump')"
+          class="header-btn tw-flex tw-items-center tw-gap-1.5 tw-px-5 tw-py-2.5 tw-rounded-lg tw-text-sm tw-font-semibold tw-text-white tw-transition-colors tw-border-none tw-cursor-pointer"
+        >
           <svg class="tw-w-4 tw-h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
           </svg>
           Add New Bump
-        </ElButton>
+        </button>
       </div>
     </div>
     <!-- Navigation -->
     <Navigation />
   </div>
 </template>
+
+<style scoped>
+.header-btn {
+  background-color: #4056E0;
+}
+.header-btn:hover {
+  background-color: #3448C4;
+}
+</style>

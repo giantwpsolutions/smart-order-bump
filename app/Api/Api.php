@@ -11,6 +11,9 @@ use SmartOrderBump\Traits\SingletonTrait;
 use SmartOrderBump\Api\Controllers\Shared\Products_Controller;
 use SmartOrderBump\Api\Controllers\Shared\Categories_Controller;
 use SmartOrderBump\Api\Controllers\Shared\Tags_Controller;
+use SmartOrderBump\Api\Controllers\Settings\BumpData;
+use SmartOrderBump\Api\Controllers\Settings\SettingsData;
+use SmartOrderBump\Api\Controllers\Settings\AnalyticsData;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -43,5 +46,15 @@ class Api {
 
         $tags_controller = new Tags_Controller();
         $tags_controller->register_routes();
+
+        // Settings Controllers
+        $bump_controller = new BumpData();
+        $bump_controller->register_routes();
+
+        $settings_controller = new SettingsData();
+        $settings_controller->register_routes();
+
+        $analytics_controller = new AnalyticsData();
+        $analytics_controller->register_routes();
     }
 }
