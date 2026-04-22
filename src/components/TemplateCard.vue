@@ -31,11 +31,11 @@ const isSelected = computed(() => props.template.selected);
         <span
           v-if="!template.isPro"
           class="tw-px-1.5 tw-py-0.5 tw-text-[10px] tw-font-bold tw-bg-emerald-100 tw-text-emerald-700 tw-rounded"
-        >FREE</span>
+        >{{ __('FREE', 'smart-order-bump') }}</span>
         <span
           v-else
           class="tw-px-1.5 tw-py-0.5 tw-text-[10px] tw-font-bold tw-bg-purple-100 tw-text-purple-700 tw-rounded"
-        >PRO</span>
+        >{{ __('PRO', 'smart-order-bump') }}</span>
       </div>
 
       <!-- Toggle Switch -->
@@ -59,7 +59,7 @@ const isSelected = computed(() => props.template.selected);
       @click="emit('preview', template)"
     >
       <slot name="preview">
-        <div class="tw-text-gray-400 tw-text-sm">Preview</div>
+        <div class="tw-text-gray-400 tw-text-sm">{{ __('Preview', 'smart-order-bump') }}</div>
       </slot>
     </div>
 
@@ -72,7 +72,7 @@ const isSelected = computed(() => props.template.selected);
         <svg class="tw-w-3.5 tw-h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
         </svg>
-        Customize Style
+        {{ __('Customize Style', 'smart-order-bump') }}
       </button>
     </div>
   </div>

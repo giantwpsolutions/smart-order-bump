@@ -5,12 +5,13 @@ import TemplateStyleEditor from '../components/TemplateStyleEditor.vue';
 import message from '../utils/message';
 import settingsService from '../services/settingsService';
 import { templateList, previewComponents, getDefaultStyles } from '../config/templates';
+import { useTemplateSettings } from '../composables/useTemplateSettings';
+
+const { __ } = wp?.i18n || { __: (t) => t };
+
+const { activeTemplate, templateStyles, loadSettings, getStylesForTemplate } = useTemplateSettings();
 
 const isPro = ref(false); // Will be fetched from API
-const selectedTemplateId = ref('standard');
-
-// Template styles keyed by template ID
-const templateStyles = ref({});
 
 // Currently editing template ID (null = editor closed)
 const editingTemplateId = ref(null);
@@ -22,29 +23,12 @@ const templates = ref(
 
 const applySelection = (id) => {
   templates.value.forEach(t => t.selected = t.id === id);
-  selectedTemplateId.value = id;
+  activeTemplate.value = id;
 };
 
-const loadSettings = async () => {
-  try {
-    const res = await settingsService.get();
-    if (res.success) {
-      if (res.data.selectedTemplate) {
-        applySelection(res.data.selectedTemplate);
-      }
-      if (res.data.templateStyles && typeof res.data.templateStyles === 'object') {
-        templateStyles.value = res.data.templateStyles;
-      }
-    }
-  } catch {
-    // Use default
-  }
-};
-
-const getStylesForTemplate = (templateId) => {
-  const defaults = getDefaultStyles(templateId);
-  const saved = templateStyles.value[templateId];
-  return saved ? { ...defaults, ...saved } : { ...defaults };
+const initSettings = async () => {
+  await loadSettings();
+  applySelection(activeTemplate.value);
 };
 
 const selectTemplate = async (template) => {
@@ -53,15 +37,21 @@ const selectTemplate = async (template) => {
   try {
     const res = await settingsService.update({ selectedTemplate: template.id });
     if (res.success) {
-      message.success(`Template "${template.name}" selected!`);
+      message.success(
+        /* translators: %s: template name */
+        sprintf(__('Template "%s" selected!', 'smart-order-bump'), template.name)
+      );
     }
   } catch {
-    message.error('Failed to save template selection');
+    message.error(__('Failed to save template selection', 'smart-order-bump'));
   }
 };
 
 const previewTemplate = (template) => {
-  message.info(`Previewing "${template.name}" template`);
+  message.info(
+    /* translators: %s: template name */
+    sprintf(__('Previewing "%s" template', 'smart-order-bump'), template.name)
+  );
 };
 
 const openStyleEditor = (template) => {
@@ -82,16 +72,19 @@ const updateTemplateStyles = (templateId, styles) => {
     try {
       const res = await settingsService.update({ templateStyles: templateStyles.value });
       if (res.success) {
-        message.success('Styles saved!');
+        message.success(__('Styles saved!', 'smart-order-bump'));
       }
     } catch {
-      message.error('Failed to save styles');
+      message.error(__('Failed to save styles', 'smart-order-bump'));
     }
   }, 500);
 };
 
+// sprintf helper (wp.i18n has sprintf but just in case)
+const sprintf = wp?.i18n?.sprintf || ((fmt, ...args) => args.reduce((s, a) => s.replace('%s', a), fmt));
+
 onMounted(() => {
-  loadSettings();
+  initSettings();
 });
 </script>
 

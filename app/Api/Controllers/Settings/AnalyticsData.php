@@ -11,6 +11,7 @@ use WP_REST_Controller;
 use WP_REST_Server;
 use WP_REST_Request;
 use WP_REST_Response;
+use SmartOrderBump\Analytics\Analytics;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -111,14 +112,11 @@ class AnalyticsData extends WP_REST_Controller {
      * @return WP_REST_Response
      */
     public function get_analytics( WP_REST_Request $request ) {
-        $period      = absint( $request->get_param( 'period' ) ) ?: 7;
-        $analytics   = get_option( self::OPTION_KEY, [] );
-        $daily_stats = get_option( self::DAILY_STATS_KEY, [] );
-        $bumps       = get_option( BumpData::OPTION_KEY, [] );
+        $period        = absint( $request->get_param( 'period' ) ) ?: 7;
+        $all_analytics = Analytics::get_all_analytics();
+        $daily_stats   = get_option( self::DAILY_STATS_KEY, [] );
+        $bumps         = get_option( BumpData::OPTION_KEY, [] );
 
-        if ( ! is_array( $analytics ) ) {
-            $analytics = [];
-        }
         if ( ! is_array( $daily_stats ) ) {
             $daily_stats = [];
         }
@@ -128,27 +126,34 @@ class AnalyticsData extends WP_REST_Controller {
 
         // Calculate totals
         $total_impressions = 0;
+        $total_clicks      = 0;
         $total_conversions = 0;
         $total_revenue     = 0;
         $bump_stats        = [];
 
-        foreach ( $analytics as $bump_id => $stats ) {
+        foreach ( $all_analytics as $stats ) {
+            $bump_id   = $stats['bump_id'];
             $bump_name = isset( $bumps[ $bump_id ] ) ? $bumps[ $bump_id ]['name'] : 'Deleted Bump';
+
             $impressions = isset( $stats['impressions'] ) ? (int) $stats['impressions'] : 0;
+            $clicks      = isset( $stats['clicks'] ) ? (int) $stats['clicks'] : 0;
             $conversions = isset( $stats['conversions'] ) ? (int) $stats['conversions'] : 0;
             $revenue     = isset( $stats['revenue'] ) ? (float) $stats['revenue'] : 0;
 
             $total_impressions += $impressions;
+            $total_clicks      += $clicks;
             $total_conversions += $conversions;
             $total_revenue     += $revenue;
 
             $bump_stats[] = [
-                'bump_id'     => $bump_id,
-                'name'        => $bump_name,
-                'impressions' => $impressions,
-                'conversions' => $conversions,
-                'rate'        => $impressions > 0 ? round( ( $conversions / $impressions ) * 100, 1 ) : 0,
-                'revenue'     => round( $revenue, 2 ),
+                'bump_id'         => $bump_id,
+                'name'            => $bump_name,
+                'impressions'     => $impressions,
+                'clicks'          => $clicks,
+                'conversions'     => $conversions,
+                'click_rate'      => isset( $stats['click_rate'] ) ? round( $stats['click_rate'], 1 ) : 0,
+                'conversion_rate' => isset( $stats['conversion_rate'] ) ? round( $stats['conversion_rate'], 1 ) : 0,
+                'revenue'         => round( $revenue, 2 ),
             ];
         }
 
@@ -157,8 +162,12 @@ class AnalyticsData extends WP_REST_Controller {
             return $b['revenue'] <=> $a['revenue'];
         } );
 
-        $conversion_rate = $total_impressions > 0
-            ? round( ( $total_conversions / $total_impressions ) * 100, 1 )
+        $click_rate = $total_impressions > 0
+            ? round( ( $total_clicks / $total_impressions ) * 100, 1 )
+            : 0;
+
+        $conversion_rate = $total_clicks > 0
+            ? round( ( $total_conversions / $total_clicks ) * 100, 1 )
             : 0;
 
         // Build daily chart data for the requested period
@@ -168,14 +177,17 @@ class AnalyticsData extends WP_REST_Controller {
             [
                 'success' => true,
                 'data'    => [
-                    'overview'   => [
+                    'currency_symbol' => function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '$',
+                    'overview'        => [
                         'impressions'     => $total_impressions,
+                        'clicks'          => $total_clicks,
                         'conversions'     => $total_conversions,
+                        'click_rate'      => $click_rate,
                         'conversion_rate' => $conversion_rate,
                         'revenue'         => round( $total_revenue, 2 ),
                     ],
-                    'bump_stats' => $bump_stats,
-                    'chart'      => $chart_data,
+                    'bump_stats'      => $bump_stats,
+                    'chart'           => $chart_data,
                 ],
             ],
             200
@@ -209,6 +221,7 @@ class AnalyticsData extends WP_REST_Controller {
         if ( ! isset( $analytics[ $bump_id ] ) ) {
             $analytics[ $bump_id ] = [
                 'impressions' => 0,
+                'clicks'      => 0,
                 'conversions' => 0,
                 'revenue'     => 0,
             ];

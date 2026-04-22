@@ -179,7 +179,7 @@ class Products_Controller extends WP_REST_Controller {
         $product    = wc_get_product( $product_id );
 
         if ( ! $product ) {
-            return new \WP_Error( 'product_not_found', 'Product not found', [ 'status' => 404 ] );
+            return new \WP_Error( 'product_not_found', __( 'Product not found.', 'smart-order-bump' ), [ 'status' => 404 ] );
         }
 
         return rest_ensure_response( $this->format_product( $product, true ) );
@@ -424,48 +424,113 @@ class Products_Controller extends WP_REST_Controller {
     }
 
     /**
-     * Get product variations.
+     * Get product variations, expanding "Any" attributes into all possible combinations.
+     *
+     * When a variation has an attribute set to "" (Any), it is multiplied by every
+     * available term of that attribute so the admin can select a specific combination.
      *
      * @param \WC_Product_Variable $product
      * @return array
      */
     private function get_product_variations( $product ) {
-        $variation_ids = $product->get_children();
-        $variations    = [];
+        $variation_ids       = $product->get_children();
+        $product_attr_terms  = $product->get_variation_attributes(); // ['pa_color' => ['black','white'], ...]
+        $variations          = [];
 
         foreach ( $variation_ids as $variation_id ) {
             $variation = wc_get_product( $variation_id );
-
             if ( ! $variation ) {
                 continue;
             }
 
-            $variations[] = [
-                'id'              => $variation->get_id(),
-                'name'            => $variation->get_name(),
-                'sku'             => $variation->get_sku(),
-                'price'           => $variation->get_price(),
-                'regular_price'   => $variation->get_regular_price(),
-                'sale_price'      => $variation->get_sale_price(),
-                'price_html'      => $variation->get_price_html(),
-                'on_sale'         => $variation->is_on_sale(),
-                'purchasable'     => $variation->is_purchasable(),
-                'stock_quantity'  => $variation->get_stock_quantity(),
-                'stock_status'    => $variation->get_stock_status(),
-                'manage_stock'    => $variation->get_manage_stock(),
-                'description'     => $variation->get_description(),
-                'image'           => $this->get_product_image( $variation ),
-                'attributes'      => $variation->get_attributes(),
-                'weight'          => $variation->get_weight(),
-                'dimensions'      => [
+            $base = [
+                'id'            => $variation->get_id(),
+                'name'          => $variation->get_name(),
+                'sku'           => $variation->get_sku(),
+                'price'         => $variation->get_price(),
+                'regular_price' => $variation->get_regular_price(),
+                'sale_price'    => $variation->get_sale_price(),
+                'price_html'    => $variation->get_price_html(),
+                'on_sale'       => $variation->is_on_sale(),
+                'purchasable'   => $variation->is_purchasable(),
+                'stock_quantity' => $variation->get_stock_quantity(),
+                'stock_status'  => $variation->get_stock_status(),
+                'manage_stock'  => $variation->get_manage_stock(),
+                'description'   => $variation->get_description(),
+                'image'         => $this->get_product_image( $variation ),
+                'weight'        => $variation->get_weight(),
+                'dimensions'    => [
                     'length' => $variation->get_length(),
                     'width'  => $variation->get_width(),
                     'height' => $variation->get_height(),
                 ],
             ];
+
+            $raw_attrs = $variation->get_attributes(); // ['pa_color' => 'black', 'pa_size' => '']
+            $combos    = $this->expand_any_attributes( $raw_attrs, $product_attr_terms );
+
+            foreach ( $combos as $specific_attrs ) {
+                $formatted_attrs = [];
+                foreach ( $specific_attrs as $key => $value ) {
+                    $formatted_attrs[] = [
+                        'key'   => $key,
+                        'label' => wc_attribute_label( $key ),
+                        'value' => $value,
+                    ];
+                }
+
+                // specific_attrs for add_to_cart needs the attribute_ prefix
+                $cart_attrs = [];
+                foreach ( $specific_attrs as $key => $value ) {
+                    $cart_attrs[ 'attribute_' . $key ] = $value;
+                }
+
+                $variations[] = array_merge( $base, [
+                    'attributes'     => $formatted_attrs,
+                    'specific_attrs' => $cart_attrs,
+                ] );
+            }
         }
 
         return $variations;
+    }
+
+    /**
+     * Expand "Any" (empty-string) attributes into all possible combinations.
+     *
+     * @param array $variation_attrs  Attributes from get_attributes(): ['pa_color' => 'black', 'pa_size' => '']
+     * @param array $product_terms    All terms from product: ['pa_color' => ['black','white'], 'pa_size' => ['s','m','l']]
+     * @return array  Array of specific attribute sets, e.g. [['pa_color'=>'black','pa_size'=>'s'], ...]
+     */
+    private function expand_any_attributes( array $variation_attrs, array $product_terms ) {
+        $fixed      = [];
+        $any_opts   = [];
+
+        foreach ( $variation_attrs as $key => $value ) {
+            if ( $value !== '' ) {
+                $fixed[ $key ] = $value;
+            } else {
+                $any_opts[ $key ] = $product_terms[ $key ] ?? [];
+            }
+        }
+
+        if ( empty( $any_opts ) ) {
+            return [ $fixed ];
+        }
+
+        // Cartesian product of all "Any" attribute options
+        $combos = [ [] ];
+        foreach ( $any_opts as $key => $options ) {
+            $expanded = [];
+            foreach ( $combos as $combo ) {
+                foreach ( $options as $opt ) {
+                    $expanded[] = array_merge( $combo, [ $key => $opt ] );
+                }
+            }
+            $combos = $expanded;
+        }
+
+        return array_map( fn( $c ) => array_merge( $fixed, $c ), $combos );
     }
 
     /**

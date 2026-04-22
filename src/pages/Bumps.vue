@@ -6,6 +6,8 @@ import BumpModal from '../components/BumpModal.vue';
 import bumpService from '../services/bumpService';
 import message from '../utils/message';
 
+const { __ } = wp?.i18n || { __: (t) => t };
+
 const bumps = ref([]);
 const loading = ref(false);
 const selectedBumps = ref([]);
@@ -14,12 +16,12 @@ const editingBump = ref(null);
 
 // Position label map
 const positionLabels = {
-  checkout_before_payment: 'Before Payment',
-  checkout_after_payment: 'After Payment',
-  checkout_before_review: 'Before Review',
-  checkout_after_review: 'After Review',
-  cart_before_totals: 'Cart - Before Totals',
-  cart_after_totals: 'Cart - After Totals',
+  checkout_before_payment: __('Before Payment', 'smart-order-bump'),
+  checkout_after_payment:  __('After Payment', 'smart-order-bump'),
+  checkout_before_review:  __('Before Review', 'smart-order-bump'),
+  checkout_after_review:   __('After Review', 'smart-order-bump'),
+  cart_before_totals:      __('Cart - Before Totals', 'smart-order-bump'),
+  cart_after_totals:       __('Cart - After Totals', 'smart-order-bump'),
 };
 
 /**
@@ -33,7 +35,7 @@ const loadBumps = async () => {
       bumps.value = res.data;
     }
   } catch (err) {
-    message.error('Failed to load bumps');
+    message.error(__('Failed to load bumps', 'smart-order-bump'));
   } finally {
     loading.value = false;
   }
@@ -47,13 +49,15 @@ const handleStatusChange = async (row) => {
   try {
     const res = await bumpService.toggleStatus(row.id);
     if (res.success) {
-      const statusText = res.data.status === 'active' ? 'enabled' : 'disabled';
-      message.success(`"${row.name}" has been ${statusText}`);
+      const statusText = res.data.status === 'active'
+        ? __('enabled', 'smart-order-bump')
+        : __('disabled', 'smart-order-bump');
+      message.success(`"${row.name}" ${__('has been', 'smart-order-bump')} ${statusText}`);
       row.status = res.data.status;
     }
   } catch (err) {
     row.status = row.status === 'active' ? 'inactive' : 'active';
-    message.error('Failed to update status');
+    message.error(__('Failed to update status', 'smart-order-bump'));
   }
 };
 
@@ -67,10 +71,10 @@ const handleDelete = async (row) => {
     const res = await bumpService.delete(row.id);
     if (res.success) {
       bumps.value = bumps.value.filter(b => b.id !== row.id);
-      message.success(`"${row.name}" has been deleted`);
+      message.success(`"${row.name}" ${__('has been deleted', 'smart-order-bump')}`);
     }
   } catch (err) {
-    message.error('Failed to delete bump');
+    message.error(__('Failed to delete bump', 'smart-order-bump'));
   }
 };
 
@@ -82,10 +86,10 @@ const handleBulkDelete = async () => {
     await Promise.all(deletePromises);
     const ids = selectedBumps.value.map(b => b.id);
     bumps.value = bumps.value.filter(b => !ids.includes(b.id));
-    message.success(`${ids.length} bump(s) deleted`);
+    message.success(`${ids.length} ${__('bump(s) deleted', 'smart-order-bump')}`);
     selectedBumps.value = [];
   } catch (err) {
-    message.error('Failed to delete some bumps');
+    message.error(__('Failed to delete some bumps', 'smart-order-bump'));
     loadBumps();
   }
 };
@@ -120,7 +124,7 @@ const handleSave = async (data) => {
       loadBumps();
     }
   } catch (err) {
-    message.error('Failed to save bump');
+    message.error(__('Failed to save bump', 'smart-order-bump'));
   }
 };
 
@@ -134,18 +138,18 @@ onMounted(() => {
     <!-- Bulk Actions Bar -->
     <div v-if="selectedBumps.length > 0" class="tw-px-4 tw-py-3 tw-bg-blue-50 tw-border-b tw-border-blue-100 tw-flex tw-items-center tw-justify-between">
       <span class="tw-text-sm tw-text-blue-700">
-        {{ selectedBumps.length }} bump(s) selected
+        {{ selectedBumps.length }} {{ __('bump(s) selected', 'smart-order-bump') }}
       </span>
       <ElPopconfirm
-        title="Delete selected bumps?"
-        confirm-button-text="Delete"
-        cancel-button-text="Cancel"
+        :title="__('Delete selected bumps?', 'smart-order-bump')"
+        :confirm-button-text="__('Delete', 'smart-order-bump')"
+        :cancel-button-text="__('Cancel', 'smart-order-bump')"
         @confirm="handleBulkDelete"
       >
         <template #reference>
           <ElButton type="danger" size="small">
             <Delete class="tw-w-4 tw-h-4 tw-mr-1" />
-            Delete Selected
+            {{ __('Delete Selected', 'smart-order-bump') }}
           </ElButton>
         </template>
       </ElPopconfirm>
@@ -163,30 +167,30 @@ onMounted(() => {
     >
       <ElTableColumn type="selection" width="50" />
 
-      <ElTableColumn prop="name" label="Bump Name" min-width="200">
+      <ElTableColumn prop="name" :label="__('Bump Name', 'smart-order-bump')" min-width="200">
         <template #default="{ row }">
           <div class="tw-py-1">
             <div class="tw-font-medium tw-text-gray-900">{{ row.name }}</div>
-            <div class="tw-text-xs tw-text-gray-500 tw-mt-0.5">{{ row.template }} template</div>
+            <div class="tw-text-xs tw-text-gray-500 tw-mt-0.5">{{ row.template }} {{ __('template', 'smart-order-bump') }}</div>
           </div>
         </template>
       </ElTableColumn>
 
-      <ElTableColumn prop="discountValue" label="Discount" width="120" align="center">
+      <ElTableColumn prop="discountValue" :label="__('Discount', 'smart-order-bump')" width="120" align="center">
         <template #default="{ row }">
           <ElTag type="success" effect="light" round>{{ getDiscountLabel(row) }}</ElTag>
         </template>
       </ElTableColumn>
 
-      <ElTableColumn prop="position" label="Position" width="160" align="center">
+      <ElTableColumn prop="position" :label="__('Position', 'smart-order-bump')" width="160" align="center">
         <template #default="{ row }">
           <ElTag effect="plain" round>{{ getPositionLabel(row.position) }}</ElTag>
         </template>
       </ElTableColumn>
 
-      <ElTableColumn prop="status" label="Status" width="120" align="center">
+      <ElTableColumn prop="status" :label="__('Status', 'smart-order-bump')" width="120" align="center">
         <template #default="{ row }">
-          <ElTag v-if="row.status === 'draft'" type="warning" effect="light" round>Draft</ElTag>
+          <ElTag v-if="row.status === 'draft'" type="warning" effect="light" round>{{ __('Draft', 'smart-order-bump') }}</ElTag>
           <ElSwitch
             v-else
             :model-value="row.status === 'active'"
@@ -196,7 +200,7 @@ onMounted(() => {
         </template>
       </ElTableColumn>
 
-      <ElTableColumn label="Actions" width="120" align="center">
+      <ElTableColumn :label="__('Actions', 'smart-order-bump')" width="120" align="center">
         <template #default="{ row }">
           <div class="tw-flex tw-items-center tw-justify-center tw-gap-1">
             <ElButton
@@ -207,9 +211,9 @@ onMounted(() => {
               @click="handleEdit(row)"
             />
             <ElPopconfirm
-              title="Are you sure to delete this bump?"
-              confirm-button-text="Delete"
-              cancel-button-text="Cancel"
+              :title="__('Are you sure to delete this bump?', 'smart-order-bump')"
+              :confirm-button-text="__('Delete', 'smart-order-bump')"
+              :cancel-button-text="__('Cancel', 'smart-order-bump')"
               @confirm="handleDelete(row)"
             >
               <template #reference>
@@ -228,14 +232,14 @@ onMounted(() => {
 
     <!-- Empty State -->
     <div v-else-if="!loading" class="tw-py-20 tw-text-center">
-      <ElEmpty description="No order bumps yet">
+      <ElEmpty :description="__('No order bumps yet', 'smart-order-bump')">
         <template #image>
           <svg class="tw-w-24 tw-h-24 tw-mx-auto tw-text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
         </template>
         <ElButton type="primary" size="large" @click="openCreateModal">
-          Create Your First Bump
+          {{ __('Create Your First Bump', 'smart-order-bump') }}
         </ElButton>
       </ElEmpty>
     </div>

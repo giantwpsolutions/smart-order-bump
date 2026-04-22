@@ -46,7 +46,7 @@ class Assets {
                 'sobp-vue-app',
                 $dev_js,
                 [ 'wp-i18n' ],
-                SMART_ORDER_BUMP_VERSION,
+                time(),
                 true
             );
         } else {
@@ -58,7 +58,7 @@ class Assets {
                 'sobp-vue-app',
                 $prod_js,
                 [ 'wp-i18n' ],
-                SMART_ORDER_BUMP_VERSION,
+                time(),
                 true
             );
 
@@ -66,7 +66,7 @@ class Assets {
                 'sobp-vue-styles',
                 $prod_css,
                 [],
-                SMART_ORDER_BUMP_VERSION
+                time()
             );
         }
 
@@ -78,6 +78,7 @@ class Assets {
                 'restUrl'       => esc_url_raw( rest_url( trailingslashit( 'sobp/v2' ) ) ),
                 'nonce'         => wp_create_nonce( 'wp_rest' ),
                 'wcPlaceholder' => function_exists( 'wc_placeholder_img_src' ) ? esc_url( wc_placeholder_img_src() ) : '',
+                'proActive'     => defined( 'SOBP_PRO_ACTIVE' ) && SOBP_PRO_ACTIVE,
             ]
         );
     }

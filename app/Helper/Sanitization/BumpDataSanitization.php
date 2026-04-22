@@ -88,6 +88,8 @@ class BumpDataSanitization {
             // Product tab
             'name'               => sanitize_text_field( $data['name'] ?? '' ),
             'product'            => isset( $data['product'] ) ? absint( $data['product'] ) : 0,
+            'variationId'        => isset( $data['variationId'] ) ? absint( $data['variationId'] ) : 0,
+            'variationAttrs'     => self::sanitize_variation_attrs( $data['variationAttrs'] ?? [] ),
             'discountType'       => self::sanitize_enum( $data['discountType'] ?? 'percentage', self::$valid_discount_types, 'percentage' ),
             'discountValue'      => self::sanitize_number( $data['discountValue'] ?? 10, 0, 9999, 10 ),
             'position'           => self::sanitize_enum( $data['position'] ?? 'checkout_before_payment', self::$valid_positions, 'checkout_before_payment' ),
@@ -149,5 +151,22 @@ class BumpDataSanitization {
             return [];
         }
         return array_values( array_filter( array_map( 'absint', $value ) ) );
+    }
+
+    /**
+     * Sanitize variation attribute key-value pairs (e.g. attribute_pa_color => black).
+     *
+     * @param mixed $value
+     * @return array
+     */
+    private static function sanitize_variation_attrs( $value ) {
+        if ( ! is_array( $value ) ) {
+            return [];
+        }
+        $clean = [];
+        foreach ( $value as $k => $v ) {
+            $clean[ sanitize_key( $k ) ] = sanitize_text_field( $v );
+        }
+        return $clean;
     }
 }

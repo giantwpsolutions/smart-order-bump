@@ -44,13 +44,13 @@ const resetToDefaults = () => {
         <svg class="tw-w-4 tw-h-4 tw-text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
         </svg>
-        <h4 class="tw-font-semibold tw-text-gray-900 tw-text-sm tw-m-0">Customize: {{ templateName }}</h4>
+        <h4 class="tw-font-semibold tw-text-gray-900 tw-text-sm tw-m-0">{{ __('Customize', 'smart-order-bump') }}: {{ templateName }}</h4>
       </div>
       <div class="tw-flex tw-items-center tw-gap-2">
         <button
           @click="resetToDefaults"
           class="tw-text-xs tw-text-gray-500 hover:tw-text-gray-700 tw-font-medium tw-transition-colors"
-        >Reset to Default</button>
+        >{{ __('Reset to Default', 'smart-order-bump') }}</button>
         <button
           @click="emit('close')"
           class="tw-w-7 tw-h-7 tw-flex tw-items-center tw-justify-center tw-rounded-lg tw-text-gray-400 hover:tw-bg-gray-100 hover:tw-text-gray-600 tw-transition-colors"
@@ -64,7 +64,7 @@ const resetToDefaults = () => {
 
     <!-- General Section -->
     <div class="tw-mb-5">
-      <h5 class="tw-text-xs tw-font-semibold tw-text-gray-400 tw-uppercase tw-tracking-wider tw-mb-3 tw-m-0">General</h5>
+      <h5 class="tw-text-xs tw-font-semibold tw-text-gray-400 tw-uppercase tw-tracking-wider tw-mb-3 tw-m-0">{{ __('General', 'smart-order-bump') }}</h5>
       <div class="tw-grid tw-grid-cols-2 lg:tw-grid-cols-3 xl:tw-grid-cols-4 tw-gap-4">
         <template v-for="field in commonStyleFields" :key="field.key">
           <!-- Color field -->
@@ -118,7 +118,7 @@ const resetToDefaults = () => {
 
     <!-- Template-Specific Section -->
     <div v-if="specificFields.length > 0">
-      <h5 class="tw-text-xs tw-font-semibold tw-text-gray-400 tw-uppercase tw-tracking-wider tw-mb-3 tw-m-0">{{ templateName }} Options</h5>
+      <h5 class="tw-text-xs tw-font-semibold tw-text-gray-400 tw-uppercase tw-tracking-wider tw-mb-3 tw-m-0">{{ templateName }} {{ __('Options', 'smart-order-bump') }}</h5>
       <div class="tw-grid tw-grid-cols-2 lg:tw-grid-cols-3 xl:tw-grid-cols-4 tw-gap-4">
         <template v-for="field in specificFields" :key="field.key">
           <!-- Color field -->

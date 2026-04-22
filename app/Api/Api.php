@@ -13,48 +13,26 @@ use SmartOrderBump\Api\Controllers\Shared\Categories_Controller;
 use SmartOrderBump\Api\Controllers\Shared\Tags_Controller;
 use SmartOrderBump\Api\Controllers\Settings\BumpData;
 use SmartOrderBump\Api\Controllers\Settings\SettingsData;
-use SmartOrderBump\Api\Controllers\Settings\AnalyticsData;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers all REST API routes.
+ * Registers all REST API routes for the free plugin.
+ * Analytics and AI Engine routes are registered by Smart Order Bump Pro.
  */
 class Api {
 
-    use SingletonTrait;
+	use SingletonTrait;
 
-    /**
-     * Class constructor.
-     */
-    public function __construct() {
-        add_action( 'rest_api_init', [ $this, 'register_api_routes' ] );
-    }
+	public function __construct() {
+		add_action( 'rest_api_init', [ $this, 'register_api_routes' ] );
+	}
 
-    /**
-     * Registers REST API routes for all controllers.
-     *
-     * @return void
-     */
-    public function register_api_routes() {
-        // Shared Controllers
-        $products_controller = new Products_Controller();
-        $products_controller->register_routes();
-
-        $categories_controller = new Categories_Controller();
-        $categories_controller->register_routes();
-
-        $tags_controller = new Tags_Controller();
-        $tags_controller->register_routes();
-
-        // Settings Controllers
-        $bump_controller = new BumpData();
-        $bump_controller->register_routes();
-
-        $settings_controller = new SettingsData();
-        $settings_controller->register_routes();
-
-        $analytics_controller = new AnalyticsData();
-        $analytics_controller->register_routes();
-    }
+	public function register_api_routes() {
+		( new Products_Controller() )->register_routes();
+		( new Categories_Controller() )->register_routes();
+		( new Tags_Controller() )->register_routes();
+		( new BumpData() )->register_routes();
+		( new SettingsData() )->register_routes();
+	}
 }

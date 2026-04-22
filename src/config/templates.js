@@ -70,9 +70,15 @@ export const templateStyleFields = {
   ],
 };
 
+// Which page context each template is suited for:
+// 'cart'     → only shown when a cart position is selected
+// 'checkout' → only shown when a checkout position is selected
+// 'both'     → always available
+export const CART_POSITIONS = ['cart_before_totals', 'cart_after_totals'];
+
 export const templateList = [
   {
-    id: 'standard', name: 'Standard', isPro: false,
+    id: 'standard', name: 'Standard', isPro: false, context: 'both',
     defaultStyles: {
       backgroundColor: '#ffffff', textColor: '#1f2937', descriptionColor: '#6b7280',
       priceColor: '#16a34a', buttonColor: '#3b82f6', buttonTextColor: '#374151',
@@ -82,7 +88,7 @@ export const templateList = [
     },
   },
   {
-    id: 'compact', name: 'Compact', isPro: false,
+    id: 'compact', name: 'Compact', isPro: false, context: 'both',
     defaultStyles: {
       backgroundColor: '#ffffff', textColor: '#1f2937', descriptionColor: '#9ca3af',
       priceColor: '#111827', buttonColor: '#3b82f6', buttonTextColor: '#ffffff',
@@ -91,24 +97,16 @@ export const templateList = [
     },
   },
   {
-    id: 'hero', name: 'Hero Card', isPro: true,
-    defaultStyles: {
-      backgroundColor: '#4f46e5', textColor: '#ffffff', descriptionColor: '#c7d2fe',
-      priceColor: '#ffffff', buttonColor: '#ffffff', buttonTextColor: '#4f46e5',
-      borderColor: '#4f46e5', borderStyle: 'none', borderWidth: 1, borderRadius: 8, padding: 16,
-    },
-  },
-  {
-    id: 'ribbon', name: 'Ribbon Banner', isPro: true,
+    id: 'social', name: 'Social Proof', isPro: false, context: 'both',
     defaultStyles: {
       backgroundColor: '#ffffff', textColor: '#1f2937', descriptionColor: '#6b7280',
-      priceColor: '#111827', buttonColor: '#f59e0b', buttonTextColor: '#ffffff',
-      borderColor: '#e5e7eb', borderStyle: 'solid', borderWidth: 1, borderRadius: 8, padding: 12,
-      ribbonColor: '#ef4444', accentColor: '#d97706',
+      priceColor: '#059669', buttonColor: '#10b981', buttonTextColor: '#1f2937',
+      borderColor: '#e5e7eb', borderStyle: 'solid', borderWidth: 1, borderRadius: 8, padding: 10,
+      ctaBgColor: '#ecfdf5', ctaBorderColor: '#a7f3d0',
     },
   },
   {
-    id: 'split', name: 'Split View', isPro: true,
+    id: 'split', name: 'Split View', isPro: false, context: 'both',
     defaultStyles: {
       backgroundColor: '#ffffff', textColor: '#1f2937', descriptionColor: '#6b7280',
       priceColor: '#0d9488', buttonColor: '#14b8a6', buttonTextColor: '#ffffff',
@@ -117,7 +115,24 @@ export const templateList = [
     },
   },
   {
-    id: 'floating', name: 'Floating Card', isPro: true,
+    id: 'hero', name: 'Hero Card', isPro: true, context: 'checkout',
+    defaultStyles: {
+      backgroundColor: '#4f46e5', textColor: '#ffffff', descriptionColor: '#c7d2fe',
+      priceColor: '#ffffff', buttonColor: '#ffffff', buttonTextColor: '#4f46e5',
+      borderColor: '#4f46e5', borderStyle: 'none', borderWidth: 1, borderRadius: 8, padding: 16,
+    },
+  },
+  {
+    id: 'ribbon', name: 'Ribbon Banner', isPro: true, context: 'checkout',
+    defaultStyles: {
+      backgroundColor: '#ffffff', textColor: '#1f2937', descriptionColor: '#6b7280',
+      priceColor: '#111827', buttonColor: '#f59e0b', buttonTextColor: '#ffffff',
+      borderColor: '#e5e7eb', borderStyle: 'solid', borderWidth: 1, borderRadius: 8, padding: 12,
+      ribbonColor: '#ef4444', accentColor: '#d97706',
+    },
+  },
+  {
+    id: 'floating', name: 'Floating Card', isPro: true, context: 'checkout',
     defaultStyles: {
       backgroundColor: '#ffffff', textColor: '#1f2937', descriptionColor: '#6b7280',
       priceColor: '#f43f5e', buttonColor: '#f43f5e', buttonTextColor: '#ffffff',
@@ -126,21 +141,12 @@ export const templateList = [
     },
   },
   {
-    id: 'timeline', name: 'Timeline Offer', isPro: true,
+    id: 'timeline', name: 'Timeline Offer', isPro: true, context: 'checkout',
     defaultStyles: {
       backgroundColor: '#ffffff', textColor: '#1f2937', descriptionColor: '#6b7280',
       priceColor: '#7c3aed', buttonColor: '#8b5cf6', buttonTextColor: '#ffffff',
       borderColor: '#e5e7eb', borderStyle: 'solid', borderWidth: 1, borderRadius: 8, padding: 12,
       accentColor: '#8b5cf6',
-    },
-  },
-  {
-    id: 'social', name: 'Social Proof', isPro: true,
-    defaultStyles: {
-      backgroundColor: '#ffffff', textColor: '#1f2937', descriptionColor: '#6b7280',
-      priceColor: '#059669', buttonColor: '#10b981', buttonTextColor: '#1f2937',
-      borderColor: '#e5e7eb', borderStyle: 'solid', borderWidth: 1, borderRadius: 8, padding: 10,
-      ctaBgColor: '#ecfdf5', ctaBorderColor: '#a7f3d0',
     },
   },
 ];
