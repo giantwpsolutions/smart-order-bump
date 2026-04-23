@@ -253,23 +253,16 @@ class Frontend {
 	 * @return void
 	 */
 	private function render_bump( $bump ) {
-		error_log( 'SOBP render_bump: Starting render' );
-
 		// Get product
 		$product_id = isset( $bump['product'] ) ? intval( $bump['product'] ) : 0;
-		error_log( 'SOBP render_bump: Product ID = ' . $product_id );
 		if ( ! $product_id ) {
-			error_log( 'SOBP render_bump: No product ID, returning' );
 			return;
 		}
 
 		$product = wc_get_product( $product_id );
 		if ( ! $product ) {
-			error_log( 'SOBP render_bump: Product not found, returning' );
 			return;
 		}
-
-		error_log( 'SOBP render_bump: Product found - ' . $product->get_name() );
 
 		// Handle variable products
 		$variation_id         = 0;
@@ -283,7 +276,6 @@ class Frontend {
 			$available_variants = $variable_product->get_available_variations();
 
 			if ( empty( $available_variants ) ) {
-				error_log( 'SOBP render_bump: Variable product has no available variations, skipping' );
 				return;
 			}
 
@@ -291,7 +283,6 @@ class Frontend {
 				// Admin specified a fixed variation — use it directly
 				$variation_product = new \WC_Product_Variation( $specified_variation );
 				if ( ! $variation_product->exists() || ! $variation_product->is_purchasable() || ! $variation_product->is_in_stock() ) {
-					error_log( 'SOBP render_bump: Specified variation not available, skipping' );
 					return;
 				}
 				$variation_id = $specified_variation;
@@ -305,7 +296,6 @@ class Frontend {
 					$variation_attributes = array_filter( $raw, fn( $v ) => $v !== '' );
 				}
 				$product = $variation_product;
-				error_log( 'SOBP render_bump: Using specified variation ID ' . $variation_id );
 			} else {
 				// "All variations" — customer selects on checkout page
 				// Build a clean variations list for the template
@@ -336,14 +326,12 @@ class Frontend {
 					];
 				}
 				if ( empty( $all_variations ) ) {
-					error_log( 'SOBP render_bump: No purchasable variations found, skipping' );
 					return;
 				}
 				// Use first variation for initial pricing display
-				$first_var            = wc_get_product( $all_variations[0]['id'] );
-				$variation_id         = $all_variations[0]['id'];
-				$product              = $first_var ?: $product;
-				error_log( 'SOBP render_bump: All-variations mode, ' . count( $all_variations ) . ' options' );
+				$first_var    = wc_get_product( $all_variations[0]['id'] );
+				$variation_id = $all_variations[0]['id'];
+				$product      = $first_var ?: $product;
 				// Build per-attribute dropdowns for the template
 				$product_variation_attrs = $variable_product->get_variation_attributes();
 				foreach ( $product_variation_attrs as $taxonomy => $terms ) {
@@ -417,16 +405,12 @@ class Frontend {
 
 		// Load template file
 		$template_file = SOBP_PLUGIN_PATH . "app/Frontend/templates/{$template}.php";
-		error_log( 'SOBP render_bump: Template file = ' . $template_file );
 
 		if ( ! file_exists( $template_file ) ) {
-			error_log( 'SOBP render_bump: Template file not found, using standard' );
 			$template_file = SOBP_PLUGIN_PATH . 'app/Frontend/templates/standard.php';
 		}
 
-		error_log( 'SOBP render_bump: Including template' );
-		include $template_file;
-		error_log( 'SOBP render_bump: Template included successfully' );
+		include_once $template_file;
 	}
 
 	/**
@@ -601,12 +585,9 @@ class Frontend {
 
 		$product_id   = isset( $_POST['product_id'] ) ? intval( $_POST['product_id'] ) : 0;
 		$variation_id = isset( $_POST['variation_id'] ) ? intval( $_POST['variation_id'] ) : 0;
-		$bump_id      = isset( $_POST['bump_id'] ) ? sanitize_text_field( $_POST['bump_id'] ) : '';
-
-		error_log( 'SOBP ajax_add_bump_to_cart: product=' . $product_id . ' variation=' . $variation_id . ' bump=' . $bump_id );
+		$bump_id      = isset( $_POST['bump_id'] ) ? sanitize_text_field( wp_unslash( $_POST['bump_id'] ) ) : '';
 
 		if ( ! $product_id ) {
-			error_log( 'SOBP ajax_add_bump_to_cart: No product ID' );
 			wp_send_json_error( [ 'message' => __( 'Invalid product ID.', 'smart-order-bump' ) ] );
 		}
 
@@ -663,15 +644,8 @@ class Frontend {
 		}
 
 		// Add to cart
-		error_log( 'SOBP: variation_attributes = ' . print_r( $variation_attributes, true ) );
 		try {
 			$added = WC()->cart->add_to_cart( $product_id, 1, $variation_id, $variation_attributes, $cart_item_data );
-			error_log( 'SOBP ajax_add_bump_to_cart: add_to_cart result = ' . ( $added ? $added : 'false' ) );
-
-			if ( ! $added ) {
-				$notices = wc_get_notices( 'error' );
-				error_log( 'SOBP: WC error notices = ' . print_r( $notices, true ) );
-			}
 
 			if ( $added ) {
 				// Track click in analytics
@@ -696,7 +670,10 @@ class Frontend {
 				] );
 			}
 		} catch ( \Exception $e ) {
-			wp_send_json_error( [ 'message' => sprintf( __( 'Error: %s', 'smart-order-bump' ), $e->getMessage() ) ] );
+			wp_send_json_error( [
+				/* translators: %s: error message */
+				'message' => sprintf( __( 'Error: %s', 'smart-order-bump' ), $e->getMessage() ),
+			] );
 		}
 	}
 
@@ -791,7 +768,8 @@ class Frontend {
 			$discount_type  = $bump_data['discount_type'];
 
 			$badge_text = sprintf(
-				__( 'Order Bump: Save %s%s', 'smart-order-bump' ),
+				/* translators: 1: discount amount, 2: discount symbol (% or decimal separator) */
+				__( 'Order Bump: Save %1$s%2$s', 'smart-order-bump' ),
 				$discount_value,
 				$discount_type === 'percentage' ? '%' : wc_get_price_decimal_separator()
 			);

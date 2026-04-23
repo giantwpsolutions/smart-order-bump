@@ -133,7 +133,7 @@ class AnalyticsData extends WP_REST_Controller {
 
         foreach ( $all_analytics as $stats ) {
             $bump_id   = $stats['bump_id'];
-            $bump_name = isset( $bumps[ $bump_id ] ) ? $bumps[ $bump_id ]['name'] : 'Deleted Bump';
+            $bump_name = isset( $bumps[ $bump_id ] ) ? $bumps[ $bump_id ]['name'] : __( 'Deleted Bump', 'smart-order-bump' );
 
             $impressions = isset( $stats['impressions'] ) ? (int) $stats['impressions'] : 0;
             $clicks      = isset( $stats['clicks'] ) ? (int) $stats['clicks'] : 0;

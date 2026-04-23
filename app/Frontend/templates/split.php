@@ -30,7 +30,7 @@ defined( 'ABSPATH' ) || exit;
 		<div style="width: 60%; padding: 12px;">
 			<!-- Stars -->
 			<div style="display: flex; gap: 2px; margin-bottom: 4px;">
-				<?php for ( $i = 0; $i < 5; $i++ ) : ?>
+				<?php for ( $sobp_i = 0; $sobp_i < 5; $sobp_i++ ) : // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound ?>
 					<svg style="width: 12px; height: 12px; color: <?php echo esc_attr( $styles['starColor'] ?? '#facc15' ); ?>;" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
 				<?php endfor; ?>
 			</div>
@@ -44,7 +44,7 @@ defined( 'ABSPATH' ) || exit;
 					color: <?php echo esc_attr( $styles['priceColor'] ?? '#0d9488' ); ?>;
 					font-size: 16px;
 					font-weight: 700;
-				"><?php echo $bump_data['discounted_price']; ?></span>
+				"><?php echo wp_kses_post( $bump_data['discounted_price'] ); ?></span>
 				<!-- Toggle Switch -->
 				<label style="position: relative; width: 44px; height: 24px; cursor: pointer; display: inline-block;">
 					<input type="checkbox" class="sobp-bump-checkbox"

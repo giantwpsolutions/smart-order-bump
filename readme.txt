@@ -1,6 +1,6 @@
 === Smart Order Bump ===
-Contributors: giantwpsolutions
-Tags: woocommerce, order bump, upsell, cross-sell, checkout offer, cart offer, increase revenue
+Contributors: giantwpsolutions, developerhabib
+Tags: woocommerce order bump, upsell, checkout offer, cart upsell, increase revenue
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
@@ -10,123 +10,192 @@ WC tested up to: 10.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Boost your WooCommerce sales with smart, targeted order bumps on the checkout and cart pages.
+Show the right offer at the right moment. Add irresistible order bumps to your WooCommerce checkout and cart pages — and watch your revenue grow.
 
 == Description ==
 
-**Smart Order Bump** lets you display irresistible product offers directly on the WooCommerce checkout and cart pages — at exactly the moment your customers are ready to buy.
 
-Whether you want to suggest a complementary accessory, a bundle deal, or a discounted add-on, Smart Order Bump makes it effortless to increase your average order value without any friction.
+You're already getting customers to checkout. That's the hard part. Now imagine if, right at that moment, you could show them one perfectly timed offer — something that actually makes sense for what they're buying.
 
-= Key Features =
+That's exactly what Smart Order Bump does.
 
-* **8 Beautiful Templates** — Standard, Compact, Hero, Ribbon, Split, Floating, Timeline, and Social. Each with its own style and layout.
-* **Fully Customizable Design** — Change colors, borders, padding, and template-specific styles to match your brand perfectly.
-* **Cart & Checkout Support** — Display bumps on the cart page, before/after checkout totals, or around the payment section.
-* **Flexible Display Positions** — Choose exactly where each bump appears on the page.
-* **Variation Support** — Bump products with variations work seamlessly, including variation selectors directly in the bump.
-* **Discount Options** — Offer percentage or fixed-amount discounts on bump products.
-* **AJAX Add-to-Cart** — Bump products are added without any page reload.
-* **Conditional Targeting** — Target bumps by specific products, categories, or tags in the cart.
-* **Active/Inactive Status** — Easily enable or disable individual bumps without deleting them.
-* **WooCommerce HPOS Compatible** — Fully compatible with WooCommerce High-Performance Order Storage.
+It places a compelling product offer directly on your WooCommerce checkout or cart page, right when your customer's credit card is already out. They see a relevant add-on at a special price, check a box, and it's added to their order. No redirects, no extra steps. Just more revenue from customers who were already going to buy.
 
-= Pro Features (Smart Order Bump Pro) =
+[Documentation](https://www.docs.giantwpsolutions.com/) | [Pro Version](https://giantwpsolutions.com/plugins/smart-order-bump-pro) | [Get Help](https://www.giantwpsolutions.com/contact-us/) | [Request a Feature](https://www.giantwpsolutions.com/contact-us/)
 
-Upgrade to **Smart Order Bump Pro** to unlock:
+**Here's what makes it different:**
 
-* **Analytics Dashboard** — Track impressions, clicks, conversions, and revenue for every bump. View daily charts and per-bump performance stats.
-* **AI Engine** — Powered by Claude (Anthropic). Analyzes your entire product catalog and automatically selects the most relevant bump for each customer's cart. Auto-updates when new products are added.
+Most upsell plugins feel like an afterthought — ugly popups that interrupt checkout and annoy customers. Smart Order Bump is built differently. Your bump sits naturally inside the checkout page, styled beautifully with one of 8 hand-crafted templates. It feels like part of the store, not an ad.
+
+And because you can target bumps by product, category, or tag, every customer sees an offer that actually makes sense for what's in their cart. No random cross-sells. Just smart, relevant offers that customers are genuinely happy to add.
+
+**What You Get (Free Version)**
+
+* **8 Beautiful Templates** – Standard, Compact, Hero, Ribbon, Split, Floating, Timeline, and Social. Every template is designed to convert, not just look pretty.
+* **Full Design Customization** – Change colors, borders, padding, fonts, and layout for every template. Make it match your brand perfectly.
+* **Cart & Checkout Positions** – Show bumps before or after checkout totals, around the payment section, or on the cart page. You decide exactly where.
+* **Smart Conditional Targeting** – Target bumps based on the products, categories, or tags currently in the customer's cart. Show the right offer to the right person every time.
+* **Variable Product Support** – Use variable products as bump offers. Customers pick size, color, or any variation right inside the bump — no extra popups needed.
+* **Discount Options** – Offer a percentage or fixed-amount discount on the bump product to make the deal irresistible.
+* **AJAX Add-to-Cart** – Bump products are added instantly without any page reload. Checkout stays smooth and fast.
+* **Multiple Bumps** – Create as many bumps as you need and manage them all from one clean dashboard.
+* **Active/Inactive Control** – Toggle individual bumps on or off without deleting them. Perfect for seasonal offers.
+* **WooCommerce HPOS Ready** – Fully compatible with WooCommerce High-Performance Order Storage.
+
+**Pro Version**
+
+Want to go further? Smart Order Bump Pro unlocks two powerful features that take your revenue to the next level:
+
+* **Analytics Dashboard** – See exactly how your bumps are performing. Track impressions, clicks, conversions, and revenue for every single bump. View daily charts for the last 7, 30, or 90 days. Know which bumps are working and which ones to improve.
+* **AI Engine (Powered by Claude)** – This is where it gets exciting. The AI Engine analyzes your entire product catalog and all your active bumps, then automatically maps the best bump to show for each product. When a new product is added to your store, the AI re-learns automatically. No manual matching needed — Claude figures it out for you.
 
 [Get Smart Order Bump Pro →](https://giantwpsolutions.com/plugins/smart-order-bump-pro)
 
-= How It Works =
+**Why Order Bumps Work (And Why Yours Should Be Smart)**
 
-1. Install and activate the plugin (WooCommerce must be active).
-2. Go to **WooCommerce → Smart Order Bump**.
-3. Create a bump — choose a product, set a discount, pick a display position, and select a template.
-4. Customize the design to match your store.
-5. Activate the bump and watch your average order value grow.
+The psychology is simple: a customer at checkout is already in buying mode. They've already decided to spend money. A well-timed, relevant offer at that exact moment converts at a dramatically higher rate than any ad, email, or popup ever could.
 
-= Templates =
+The mistake most store owners make is showing the same bump to everyone. Someone buying a camera doesn't want to see a book about gardening. Smart Order Bump lets you target bumps with precision — so every customer sees something they might actually want.
+
+Add the Pro AI Engine and it gets even smarter. Claude analyzes product relationships across your entire catalog and decides which bump fits best for each cart. You set it up once. It keeps working and improving on its own.
+
+**Real Results You Can Expect**
+
+* Higher average order value (each customer adds more to their order)
+* Better conversion on upsells (relevant offers convert far better than generic ones)
+* More revenue with zero extra traffic (you're monetizing customers you already have)
+* Faster time-to-value (bumps are live in minutes, not days)
+* Zero checkout disruption (the bump feels native, not like an ad)
+
+**Perfect For:**
+
+* Online stores with complementary product lines
+* Subscription businesses offering add-ons
+* Digital product stores with related downloads
+* Stores running promotional bundles and deals
+* Any WooCommerce store that wants to increase average order value
+
+**8 Templates, Each Built to Convert**
 
 | Template | Best For |
 |----------|----------|
-| Standard | Classic checkout with header bar and CTA row |
-| Compact | Minimal, space-saving layout with save badge |
-| Hero | Bold, full-width centered design |
-| Ribbon | Eye-catching corner ribbon accent |
-| Split | Two-column layout with star rating and toggle |
-| Floating | Overlay-style with discount badge |
-| Timeline | Step-by-step process style |
-| Social | Social proof inspired with header bar |
+| Standard | Classic layout with header bar and clear CTA — works everywhere |
+| Compact | Minimal, space-saving design with a save badge — great for mobile |
+| Hero | Bold, full-width centered design for high-value offers |
+| Ribbon | Eye-catching corner ribbon for limited-time deals |
+| Split | Two-column layout with star rating and toggle switch |
+| Floating | Overlay-style with a prominent discount badge |
+| Timeline | Step-by-step style that builds value before the CTA |
+| Social | Social proof layout with testimonial-style header bar |
 
-= Requirements =
+**Technical Stuff (For the Nerds)**
 
-* WordPress 5.8 or higher
-* WooCommerce 3.0 or higher
-* PHP 7.4 or higher
+Built with Vue 3 and a clean PHP REST API backend. Uses WooCommerce hooks for injection — no template overrides needed. Assets loaded conditionally. Translation ready with full i18n support. RTL compatible. Follows WordPress and WooCommerce coding standards throughout.
 
 == Installation ==
 
-1. Upload the `smart-order-bump` folder to `/wp-content/plugins/`.
-2. Activate the plugin through the **Plugins** menu in WordPress.
-3. Ensure WooCommerce is installed and active.
-4. Navigate to **WooCommerce → Smart Order Bump** to get started.
+**Automatic Installation (Easiest)**
+
+1. Go to your WordPress dashboard
+2. Navigate to Plugins → Add New
+3. Search for "Smart Order Bump"
+4. Click "Install Now" and then "Activate"
+5. Make sure WooCommerce is installed and active
+
+**Manual Installation**
+
+1. Download the plugin ZIP file
+2. Go to Plugins → Add New → Upload Plugin
+3. Choose the ZIP file and click "Install Now"
+4. Activate the plugin
+5. WooCommerce must be active for bumps to appear
+
+**After Installation**
+
+1. Go to **WooCommerce → Smart Order Bump** in your admin menu
+2. Click "Create Your First Bump"
+3. Choose a product to offer, set a discount, pick a position and template
+4. Customize the design to match your store
+5. Set the status to Active and you're live
 
 == Frequently Asked Questions ==
 
-= Does this work with any WooCommerce theme? =
+= Will this work with my theme? =
 
-Yes. Smart Order Bump uses WooCommerce hooks to inject bumps into the checkout and cart pages, so it works with any properly built WooCommerce theme.
+Yes. Smart Order Bump injects bumps using standard WooCommerce hooks, so it works with any properly built WooCommerce theme — Astra, Kadence, Storefront, OceanWP, and custom themes included.
 
 = Can I show different bumps to different customers? =
 
-Yes. You can target bumps by the products, categories, or tags in the customer's cart, so only relevant offers are shown.
+Absolutely. You can target each bump based on what's in the customer's cart — by specific products, product categories, or tags. A customer buying a camera can see a camera bag offer while someone buying a book sees something completely different.
+
+= Does it support variable products? =
+
+Yes. Variable products work perfectly as bump offers. The variation selector (size, color, etc.) appears directly inside the bump, so customers can choose the exact option they want without going anywhere else.
 
 = Will the bump slow down my checkout page? =
 
-No. Bump products are added to the cart via AJAX, so there is no page reload and no impact on checkout speed.
+Not at all. Bumps are loaded efficiently and added to the cart via AJAX — no page reloads, no impact on checkout speed. We care about performance.
 
-= Does it support variable products as bump offers? =
+= What happens if the customer already has the bump product in their cart? =
 
-Yes. You can use variable products as bump offers. Customers will see variation selectors directly within the bump.
+The bump won't show. We check for this automatically so customers never see an offer for something they've already added.
 
-= What happens if a customer already has the bump product in their cart? =
+= Can I have more than one active bump? =
 
-The bump will not be shown if the offered product is already in the cart.
+Yes! You can create as many bumps as you need. Smart Order Bump will determine which bump to show based on the targeting rules you've set for each one.
 
-= Is it compatible with WooCommerce HPOS (High-Performance Order Storage)? =
+= Is it compatible with WooCommerce HPOS? =
 
-Yes, Smart Order Bump is fully compatible with WooCommerce HPOS.
+Yes. Smart Order Bump is fully compatible with WooCommerce High-Performance Order Storage (HPOS / Custom Order Tables).
 
-= What is Smart Order Bump Pro? =
+= What is the AI Engine in the Pro version? =
 
-Smart Order Bump Pro is a paid add-on that unlocks the Analytics dashboard and the AI Engine (powered by Claude). It requires the free plugin to be installed and active.
+The AI Engine uses Claude (by Anthropic) to analyze your products and bumps, then automatically picks the best bump to show for each customer's cart. You run the analysis once, and it updates automatically whenever you add new products. It's like having a conversion expert working for you 24/7.
+
+= What does the Analytics dashboard show? =
+
+The Pro Analytics dashboard shows impressions (how many times a bump was seen), conversions (how many times it was accepted), conversion rate, and total revenue generated — for each individual bump and for your store overall. You can filter by the last 7, 30, or 90 days.
+
+= Can I translate it to my language? =
+
+Yes. Smart Order Bump is fully translation-ready. It works with WPML, Polylang, and any standard WordPress translation plugin.
+
+= What if I need help? =
+
+Check our documentation at giantwpsolutions.com, or post in the WordPress.org support forum. Pro users get priority support with faster response times.
 
 == Screenshots ==
 
-1. Bump management dashboard
-2. Creating a new bump — product, discount, and position settings
-3. Template selector with live preview
-4. Design customization panel
-5. Standard template on checkout page
-6. Compact template on checkout page
-7. Hero template on checkout page
+1. Bump management dashboard — all your bumps in one place
+2. Creating a new bump — product, discount, position, and conditions
+3. Template selector with live preview for each template
+4. Per-template style customization panel
+5. Standard template displayed on the checkout page
+6. Compact template on the checkout page
+7. Hero template on the checkout page
+8. Pro Analytics dashboard with revenue charts and per-bump stats
 
 == Changelog ==
 
-= 1.0.0 =
+= 1.0.0 — 22-04-2026 =
 * Initial release
-* 8 bump templates (Standard, Compact, Hero, Ribbon, Split, Floating, Timeline, Social)
-* Cart and checkout page support
-* Per-template design customization
-* Variation product support
-* AJAX add-to-cart
-* Conditional targeting by product, category, and tag
+* 8 bump templates: Standard, Compact, Hero, Ribbon, Split, Floating, Timeline, Social
+* Full per-template design customization (colors, borders, padding)
+* Cart and checkout page support with 6 display positions
+* Smart conditional targeting by product, category, and tag
+* Variable product support with inline variation selector
+* Percentage and fixed-amount discount options
+* AJAX add-to-cart — no page reload on checkout
+* Multiple bumps with active/inactive status control
 * WooCommerce HPOS compatibility
 
-== Upgrade Notice ==
+== Support & Documentation ==
 
-= 1.0.0 =
-Initial release of Smart Order Bump.
+Need help or have questions? We're here for you.
+
+* **Documentation:** Visit giantwpsolutions.com for detailed guides and tutorials
+* **Support Forum:** Use the WordPress.org support forum for community help
+* **Pro Support:** Pro users get priority email support with faster response times
+* **GitHub:** Found a bug or want to contribute? Report it at https://github.com/giantwpsolutions/smart-order-bump
+
+**Loving the plugin?** Please leave us a review! It helps other store owners discover Smart Order Bump and motivates us to keep building great features.

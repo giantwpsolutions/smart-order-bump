@@ -34,9 +34,9 @@ defined( 'ABSPATH' ) || exit;
 					<p style="color: <?php echo esc_attr( $styles['descriptionColor'] ?? '#6b7280' ); ?>; font-size: 12px; margin: 0 0 6px;"><?php echo esc_html( $bump_data['description'] ); ?></p>
 				<?php endif; ?>
 				<div style="display: flex; align-items: center; gap: 8px;">
-					<span style="color: <?php echo esc_attr( $styles['priceColor'] ?? '#16a34a' ); ?>; font-size: 15px; font-weight: 700;"><?php echo $bump_data['discounted_price']; ?></span>
+					<span style="color: <?php echo esc_attr( $styles['priceColor'] ?? '#16a34a' ); ?>; font-size: 15px; font-weight: 700;"><?php echo wp_kses_post( $bump_data['discounted_price'] ); ?></span>
 					<?php if ( $bump_data['discount_value'] > 0 ) : ?>
-						<span style="color: #9ca3af; font-size: 12px; text-decoration: line-through;"><?php echo $bump_data['regular_price']; ?></span>
+						<span style="color: #9ca3af; font-size: 12px; text-decoration: line-through;"><?php echo wp_kses_post( $bump_data['regular_price'] ); ?></span>
 					<?php endif; ?>
 				</div>
 			</div>

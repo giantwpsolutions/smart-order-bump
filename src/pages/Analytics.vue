@@ -261,7 +261,7 @@ const doughnutChartOptions = {
     </div>
     <h2 class="tw-text-2xl tw-font-bold tw-text-gray-900 tw-mb-2">{{ __('Analytics is a Pro Feature', 'smart-order-bump') }}</h2>
     <p class="tw-text-gray-500 tw-max-w-md tw-mb-6">{{ __('Track impressions, clicks, conversions and revenue for every bump. Upgrade to Smart Order Bump Pro to unlock the full analytics dashboard.', 'smart-order-bump') }}</p>
-    <span class="tw-inline-flex tw-items-center tw-gap-1.5 tw-px-4 tw-py-1.5 tw-bg-amber-100 tw-text-amber-700 tw-text-sm tw-font-semibold tw-rounded-full">
+    <span class="tw-inline-flex tw-items-center tw-gap-1.5 tw-px-5 tw-py-2 tw-text-white tw-text-sm tw-font-semibold tw-rounded-full tw-shadow-md" style="background: linear-gradient(135deg, #fbbf24, #f97316);">
       <svg class="tw-w-4 tw-h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
       {{ __('Available in Smart Order Bump Pro', 'smart-order-bump') }}
     </span>

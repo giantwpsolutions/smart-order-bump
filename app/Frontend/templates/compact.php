@@ -37,10 +37,10 @@ defined( 'ABSPATH' ) || exit;
 				<div style="display: flex; align-items: center; justify-content: space-between;">
 					<h4 style="color: <?php echo esc_attr( $styles['textColor'] ?? '#1f2937' ); ?>; font-size: 13px; font-weight: 600; margin: 0;"><?php echo esc_html( $bump_data['title'] ); ?></h4>
 					<div style="text-align: right; flex-shrink: 0;">
-						<div style="color: <?php echo esc_attr( $styles['priceColor'] ?? '#111827' ); ?>; font-size: 15px; font-weight: 700;"><?php echo $bump_data['discounted_price']; ?></div>
+						<div style="color: <?php echo esc_attr( $styles['priceColor'] ?? '#111827' ); ?>; font-size: 15px; font-weight: 700;"><?php echo wp_kses_post( $bump_data['discounted_price'] ); ?></div>
 						<?php if ( $bump_data['discount_value'] > 0 ) : ?>
 							<div style="color: <?php echo esc_attr( $styles['saveBadgeColor'] ?? '#059669' ); ?>; font-size: 11px; font-weight: 500;">
-								Save <?php echo $bump_data['saved_price']; ?>
+								Save <?php echo wp_kses_post( $bump_data['saved_price'] ); ?>
 							</div>
 						<?php endif; ?>
 					</div>

@@ -41,9 +41,9 @@ defined( 'ABSPATH' ) || exit;
 				color: <?php echo esc_attr( $styles['priceColor'] ?? '#ffffff' ); ?>;
 				font-size: 20px;
 				font-weight: 700;
-			"><?php echo $bump_data['discounted_price']; ?></span>
+			"><?php echo wp_kses_post( $bump_data['discounted_price'] ); ?></span>
 			<?php if ( $bump_data['discount_value'] > 0 ) : ?>
-			<span style="font-size: 12px; text-decoration: line-through; opacity: 0.6; color: #ffffff;"><?php echo $bump_data['regular_price']; ?></span>
+			<span style="font-size: 12px; text-decoration: line-through; opacity: 0.6; color: #ffffff;"><?php echo wp_kses_post( $bump_data['regular_price'] ); ?></span>
 			<?php endif; ?>
 		</div>
 		<?php include __DIR__ . '/parts/variation-selectors.php'; ?>

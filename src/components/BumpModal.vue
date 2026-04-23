@@ -189,11 +189,11 @@ const productDropdownStyle = computed(() => {
 // Position options
 const positionOptions = computed(() => [
   { value: 'checkout_before_payment', label: __('Before Payment Methods', 'smart-order-bump'), pro: false },
-  { value: 'checkout_after_payment',  label: __('After Payment Methods', 'smart-order-bump'),  pro: false },
-  { value: 'checkout_before_review',  label: __('Before Order Review', 'smart-order-bump'),    pro: false },
-  { value: 'checkout_after_review',   label: __('After Order Review', 'smart-order-bump'),     pro: false },
-  { value: 'cart_before_totals',      label: __('Cart Page - Before Totals', 'smart-order-bump'), pro: false },
-  { value: 'cart_after_totals',       label: __('Cart Page - After Totals', 'smart-order-bump'),  pro: false },
+  { value: 'checkout_after_payment',  label: __('After Payment Methods', 'smart-order-bump'),  pro: true },
+  { value: 'checkout_before_review',  label: __('Before Order Review', 'smart-order-bump'),    pro: true },
+  { value: 'checkout_after_review',   label: __('After Order Review', 'smart-order-bump'),     pro: true },
+  { value: 'cart_before_totals',      label: __('Cart Page - Before Totals', 'smart-order-bump'), pro: true },
+  { value: 'cart_after_totals',       label: __('Cart Page - After Totals', 'smart-order-bump'),  pro: true },
 ]);
 
 // Condition options

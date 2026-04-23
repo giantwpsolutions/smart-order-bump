@@ -48,8 +48,8 @@ defined( 'ABSPATH' ) || exit;
 						<p style="color: <?php echo esc_attr( $styles['descriptionColor'] ?? '#6b7280' ); ?>; font-size: 11px; margin: 0 0 4px;"><?php echo esc_html( $bump_data['description'] ); ?></p>
 					<?php endif; ?>
 					<div style="display: flex; align-items: center; gap: 6px;">
-						<span style="color: <?php echo esc_attr( $styles['priceColor'] ?? '#059669' ); ?>; font-size: 16px; font-weight: 700;"><?php echo $bump_data['discounted_price']; ?></span>
-						<span style="color: #9ca3af; font-size: 13px; text-decoration: line-through;"><?php echo $bump_data['regular_price']; ?></span>
+						<span style="color: <?php echo esc_attr( $styles['priceColor'] ?? '#059669' ); ?>; font-size: 16px; font-weight: 700;"><?php echo wp_kses_post( $bump_data['discounted_price'] ); ?></span>
+						<span style="color: #9ca3af; font-size: 13px; text-decoration: line-through;"><?php echo wp_kses_post( $bump_data['regular_price'] ); ?></span>
 					</div>
 				</div>
 			</div>

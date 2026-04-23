@@ -99,7 +99,7 @@ class Analytics {
 	public static function ajax_track_impression() {
 		check_ajax_referer( 'sobp_analytics_nonce', 'nonce' );
 
-		$bump_id = isset( $_POST['bump_id'] ) ? sanitize_text_field( $_POST['bump_id'] ) : '';
+		$bump_id = isset( $_POST['bump_id'] ) ? sanitize_text_field( wp_unslash( $_POST['bump_id'] ) ) : '';
 
 		if ( empty( $bump_id ) ) {
 			wp_send_json_error();

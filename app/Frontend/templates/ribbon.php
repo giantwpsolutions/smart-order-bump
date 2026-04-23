@@ -33,7 +33,7 @@ defined( 'ABSPATH' ) || exit;
 					width: 80px;
 					box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 				">
-				<?php echo $bump_data['saved_price']; ?> OFF
+				<?php echo wp_kses_post( $bump_data['saved_price'] ); ?> OFF
 				</div>
 			</div>
 		<?php endif; ?>
@@ -57,8 +57,8 @@ defined( 'ABSPATH' ) || exit;
 				<?php endif; ?>
 		<?php include __DIR__ . '/parts/variation-selectors.php'; ?>
 			<div style="display: flex; align-items: center; gap: 8px;">
-					<span style="color: <?php echo esc_attr( $styles['priceColor'] ?? '#111827' ); ?>; font-size: 16px; font-weight: 700;"><?php echo $bump_data['discounted_price']; ?></span>
-					<span style="color: #9ca3af; font-size: 12px; text-decoration: line-through;"><?php echo $bump_data['regular_price']; ?></span>
+					<span style="color: <?php echo esc_attr( $styles['priceColor'] ?? '#111827' ); ?>; font-size: 16px; font-weight: 700;"><?php echo wp_kses_post( $bump_data['discounted_price'] ); ?></span>
+					<span style="color: #9ca3af; font-size: 12px; text-decoration: line-through;"><?php echo wp_kses_post( $bump_data['regular_price'] ); ?></span>
 					<label style="display: inline-flex; align-items: center; gap: 5px; background-color: <?php echo esc_attr( $styles['buttonColor'] ?? '#3b82f6' ); ?>; color: <?php echo esc_attr( $styles['buttonTextColor'] ?? '#ffffff' ); ?>; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 4px; cursor: pointer;">
 						<input type="checkbox" class="sobp-bump-checkbox"
 							data-product-id="<?php echo esc_attr( $bump_data['product_id'] ); ?>"

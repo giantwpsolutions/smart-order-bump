@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 				white-space: nowrap;
 				box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 			">
-				<?php echo $bump_data['saved_price']; ?> OFF
+				<?php echo wp_kses_post( $bump_data['saved_price'] ); ?> OFF
 			</span>
 		</div>
 	<?php endif; ?>
@@ -52,8 +52,8 @@ defined( 'ABSPATH' ) || exit;
 						color: <?php echo esc_attr( $styles['priceColor'] ?? '#f43f5e' ); ?>;
 						font-size: 16px;
 						font-weight: 700;
-					"><?php echo $bump_data['discounted_price']; ?></span>
-					<span style="color: #9ca3af; font-size: 12px; text-decoration: line-through;"><?php echo $bump_data['regular_price']; ?></span>
+					"><?php echo wp_kses_post( $bump_data['discounted_price'] ); ?></span>
+					<span style="color: #9ca3af; font-size: 12px; text-decoration: line-through;"><?php echo wp_kses_post( $bump_data['regular_price'] ); ?></span>
 					<?php if ( $bump_data['discount_value'] > 0 ) : ?>
 						<span style="
 							background-color: <?php echo esc_attr( ( $styles['badgeColor'] ?? '#f43f5e' ) ); ?>20;
@@ -62,7 +62,7 @@ defined( 'ABSPATH' ) || exit;
 							padding: 1px 5px;
 							border-radius: 4px;
 							font-weight: 600;
-						"><?php echo $bump_data['saved_price']; ?> OFF</span>
+						"><?php echo wp_kses_post( $bump_data['saved_price'] ); ?> OFF</span>
 					<?php endif; ?>
 				</div>
 			</div>

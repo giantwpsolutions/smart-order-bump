@@ -1,4 +1,6 @@
 <?php
+defined( 'ABSPATH' ) || exit;
+
 // Define plugin constants if not already defined
 if ( ! defined( 'SOBP_VERSION' ) ) {
 	define( 'SOBP_VERSION', '1.0.0' );

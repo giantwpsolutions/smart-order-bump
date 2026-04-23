@@ -48,7 +48,7 @@ defined( 'ABSPATH' ) || exit;
 						<p style="color: <?php echo esc_attr( $styles['textColor'] ?? '#1f2937' ); ?>; font-size: 12px; font-weight: 600; margin: 0;"><?php echo esc_html( $bump_data['title'] ); ?></p>
 					</div>
 				</div>
-				<span style="color: <?php echo esc_attr( $styles['priceColor'] ?? '#7c3aed' ); ?>; font-size: 15px; font-weight: 700;"><?php echo $bump_data['discounted_price']; ?></span>
+				<span style="color: <?php echo esc_attr( $styles['priceColor'] ?? '#7c3aed' ); ?>; font-size: 15px; font-weight: 700;"><?php echo wp_kses_post( $bump_data['discounted_price'] ); ?></span>
 			</div>
 		</div>
 		<?php include __DIR__ . '/parts/variation-selectors.php'; ?>
